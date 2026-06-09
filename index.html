@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Upper Deck — Premium Lounge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@200;300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #C9A96E;
+            --gold-light: #E8D5B0;
+            --dark: #0A0A0A;
+            --darker: #050505;
+            --charcoal: #1A1A1A;
+            --text: #E8E4DF;
+            --text-muted: #8A8580;
+            --border: rgba(201, 169, 110, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 3px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 4rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-circle {
+            width: 36px;
+            height: 36px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(201, 169, 110, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(201, 169, 110, 0.05) 0%, transparent 50%),
+                var(--darker);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 1.2rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: 8px;
+            margin-bottom: 2rem;
+            color: var(--text);
+        }
+
+        .hero-title span {
+            display: block;
+        }
+
+        .hero-line {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto 2rem;
+            opacity: 0;
+            animation: expandWidth 1s ease-out 0.6s forwards;
+        }
+
+        .hero-tagline {
+            font-size: 0.85rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.9s forwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.2s forwards;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .section-divider {
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            margin: 0 auto;
+        }
+
+        /* Menu */
+        .menu-category {
+            margin-bottom: 5rem;
+        }
+
+        .category-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+
+        .subcategory {
+            margin-bottom: 3rem;
+        }
+
+        .subcategory-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-item {
+            background: rgba(26, 26, 26, 0.5);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .menu-item:hover {
+            border-color: rgba(201, 169, 110, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-item:hover::before {
+            transform: translateX(100%);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: var(--text);
+            letter-spacing: 0.5px;
+        }
+
+        .item-price {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gold);
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .item-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        .item-origin {
+            font-size: 0.75rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-top: 0.3rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Beverage List */
+        .beverage-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .beverage-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.08);
+        }
+
+        .wine-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+        }
+
+        .wine-origin {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .wine-price {
+            color: var(--gold);
+            font-weight: 500;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .wine-sections {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 2rem;
+            opacity: 0.6;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.98);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu a {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--gold);
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 60px;
+            }
+        }
+
+        @keyframes scrollPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scaleY(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scaleY(1.2);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+
+            nav.scrolled {
+                padding: 0.8rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-title {
+                letter-spacing: 4px;
+            }
+
+            .wine-sections {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+    <base target="_blank">
+</head>
+
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-circle">TUD</div>
+            <span>THE UPPER DECK</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#cocktails">Cocktails</a></li>
+            <li><a href="#beer">Beer & Spirits</a></li>
+            <li><a href="#wine">Wine</a></li>
+            <li><a href="#beverages">Beverages</a></li>
+        </ul>
+        <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" onclick="toggleMenu()">×</button>
+        <a href="#cocktails" onclick="toggleMenu()">Cocktails</a>
+        <a href="#beer" onclick="toggleMenu()">Beer & Spirits</a>
+        <a href="#wine" onclick="toggleMenu()">Wine</a>
+        <a href="#beverages" onclick="toggleMenu()">Beverages</a>
+    </div>
+
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p class="hero-subtitle">Welcome to</p>
+            <h1 class="hero-title">
+                <span>THE</span>
+                <span>UPPER</span>
+                <span>DECK</span>
+            </h1>
+            <div class="hero-line"></div>
+            <p class="hero-tagline">Elevated Spirits & Timeless Elegance</p>
+        </div>
+        <div class="scroll-indicator">
+            <span>Explore</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <section id="cocktails">
+        <div class="section-header fade-in">
+            <p class="section-label">Handcrafted</p>
+            <h2 class="section-title">Cocktails</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Classic Cocktails</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Negroni</span><span class="item-price">9</span>
+                    </div>
+                    <p class="item-desc">Gin, Campari, Sweet Vermouth</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Spicy Margarita</span><span
+                            class="item-price">8</span></div>
+                    <p class="item-desc">Tequila, Cointreau, Lemon Juice, Jalapeño</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Espresso Martini</span><span
+                            class="item-price">9</span></div>
+                    <p class="item-desc">Beluga Noble Vodka, Kahlua, Simple Syrup, Espresso Coffee</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Gin Basil</span><span class="item-price">8</span>
+                    </div>
+                    <p class="item-desc">Gin, Lemon Juice, Simple Syrup, Fresh Basil</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Signature Cocktails</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Dead Sea Martini</span><span
+                            class="item-price">9</span></div>
+                    <p class="item-desc">Tequila, Watermelon Liqueur, Lime Juice, Cream Cheese</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Potassium Punch</span><span
+                            class="item-price">8</span></div>
+                    <p class="item-desc">Banana Infused Dark Rum, Banana Liqueur, Demerara Syrup, Lime</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Perfect Highball</span><span
+                            class="item-price">8</span></div>
+                    <p class="item-desc">Tequila, Strawberry Infused Lillet Blanc, Grapefruit Soda, Homemade Ginger Wine
+                    </p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Tickle Fancy</span><span
+                            class="item-price">10</span></div>
+                    <p class="item-desc">Bourbon, Tio Pepe, Fig Tea</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Crimson Bloom</span><span
+                            class="item-price">8</span></div>
+                    <p class="item-desc">Chambord, Lemon, Elderflower, Tabasco</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Passionest</span><span class="item-price">8</span>
+                    </div>
+                    <p class="item-desc">Rum, Passion Fruit Purée, Lemon Juice, Simple Syrup</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Electric Melon</span><span
+                            class="item-price">12</span></div>
+                    <p class="item-desc">Vodka, Midori, Lychee Purée, Cointreau, Lime, Lemon & Lime Soda</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Ruby Riviera Spritz</span><span
+                            class="item-price">12</span></div>
+                    <p class="item-desc">Campari, Dry Gin, Pineapple & Lemon Juice, Simple Syrup, Prosecco, Soda</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Mocktails</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Pink Passion Bliss</span><span
+                            class="item-price">6</span></div>
+                    <p class="item-desc">Passion Fruit Purée, Strawberry, Orange, Lemon Juice, Simple Syrup</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Cantaloupe & Peach Sparkle</span><span
+                            class="item-price">5</span></div>
+                    <p class="item-desc">Cantaloupe & Peach Purée, Orange Juice, Soda</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Not Amaretto Sour</span><span
+                            class="item-price">5</span></div>
+                    <p class="item-desc">Orgeat Syrup, Lemon Juice, Simple Syrup, Pink Lemonade</p>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Blue Thyme Fizz</span><span
+                            class="item-price">6</span></div>
+                    <p class="item-desc">Blueberries, Lime, Thyme, Blueberry Syrup, Soda</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beer" style="background: linear-gradient(180deg, var(--darker) 0%, var(--dark) 100%);">
+        <div class="section-header fade-in">
+            <p class="section-label">Premium Selection</p>
+            <h2 class="section-title">Beer & Spirits</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <div class="subcategory">
+                <h4 class="subcategory-title">Draft Beer</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Mahou 390ml</span><span
+                                class="item-price">5.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Amstel 390ml</span><span
+                                class="item-price">5.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Heineken 390ml</span><span
+                                class="item-price">7.5</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="subcategory">
+                <h4 class="subcategory-title">Beer by Bottle</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Mahou 250ml</span><span
+                                class="item-price">5.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Alhambra Roja 330ml</span><span
+                                class="item-price">7.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Alhambra Reserva 330ml</span><span
+                                class="item-price">5.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Amstel</span><span
+                                class="item-price">7.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Heineken</span><span
+                                class="item-price">7.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Corona</span><span class="item-price">10</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Guinness</span><span
+                                class="item-price">10</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Whiskey</h3>
+            <div class="subcategory">
+                <h4 class="subcategory-title">Blended Scotch</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Chivas Regal 12</span><span
+                                class="item-price">8 / 110</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Chivas Regal 18</span><span
+                                class="item-price">12 / 180</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Chivas XV</span><span class="item-price">10 /
+                                145</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Royal Salute</span><span class="item-price">26
+                                / 370</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Johnnie Walker Blue Label</span><span
+                                class="item-price">25 / 350</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Johnnie Walker Gold Label</span><span
+                                class="item-price">12 / 180</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Johnnie Walker Double Black</span><span
+                                class="item-price">10 / 140</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Johnnie Walker Black Label</span><span
+                                class="item-price">8 / 115</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Monkey Shoulder</span><span
+                                class="item-price">8 / 100</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="subcategory">
+                <h4 class="subcategory-title">Single Malt Scotch</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Glenfiddich 12 YO</span><span
+                                class="item-price">11 / 160</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Glenfiddich 18 YO</span><span
+                                class="item-price">25 / 350</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Glenfiddich 15</span><span
+                                class="item-price">12 / 190</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="subcategory">
+                <h4 class="subcategory-title">Tennessee</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Jack Daniel's</span><span class="item-price">7
+                                / 90</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="subcategory">
+                <h4 class="subcategory-title">Irish</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Jameson Original</span><span
+                                class="item-price">7 / 80</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Jameson Black Barrel</span><span
+                                class="item-price">8 / 110</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Gin</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Beefeater</span><span class="item-price">6.5 /
+                            70</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Beefeater Pink</span><span class="item-price">6.5 /
+                            70</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Tanqueray Ten</span><span class="item-price">8 /
+                            105</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Bombay Sapphire</span><span class="item-price">7 /
+                            80</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Hendrick's</span><span class="item-price">8 /
+                            110</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Hayman's London Dry</span><span
+                            class="item-price">7 / 80</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Vodka</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Absolut</span><span class="item-price">7 /
+                            65</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Grey Goose</span><span class="item-price">9 /
+                            115</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Legend of Kremlin Black</span><span
+                            class="item-price">8 / 115</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Beluga Noble</span><span class="item-price">9 /
+                            110</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Beluga Transatlantic</span><span
+                            class="item-price">10 / 120</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Beluga Goldline</span><span class="item-price">25 /
+                            295</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Reyka</span><span class="item-price">8 / 105</span>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Onegin</span><span class="item-price">8 /
+                            105</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Tequila</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Olmeca Blanco</span><span class="item-price">6 /
+                            70</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Olmeca Gold</span><span class="item-price">6 /
+                            70</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Don Julio Reposado</span><span
+                            class="item-price">11 / 145</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Don Julio Añejo</span><span class="item-price">11 /
+                            145</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Patrón Silver</span><span class="item-price">10 /
+                            120</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Patrón Reposado</span><span class="item-price">11 /
+                            140</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Patrón Añejo</span><span class="item-price">11 /
+                            145</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Komos Reposado Rosa</span><span
+                            class="item-price">14 / 185</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Komos Añejo Cristalino</span><span
+                            class="item-price">17 / 210</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Komos Añejo Reserva</span><span
+                            class="item-price">21 / 245</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Komos Extra Añejo</span><span class="item-price">39
+                            / 500</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Clase Azul Platinum</span><span
+                            class="item-price">14 / 185</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Clase Azul Reposado</span><span
+                            class="item-price">20 / 280</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Teremana Añejo</span><span class="item-price">8 /
+                            90</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Teremana Reposado</span><span class="item-price">8
+                            / 90</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Teremana Blanco</span><span class="item-price">8 /
+                            90</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">1800 Milenio</span><span class="item-price">21 /
+                            245</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">1800 Guachimonton</span><span class="item-price">20
+                            / 240</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Mezcal</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Rey Campero</span><span class="item-price">8 /
+                            105</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Xamán</span><span class="item-price">8 / 105</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Rum</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Havana 3</span><span class="item-price">6.5 /
+                            70</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Havana Especial</span><span class="item-price">6.5
+                            / 70</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Aperitifs & Liqueurs</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Jägermeister</span><span class="item-price">7 /
+                            70</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Jägermeister Manifest Cold Brew</span><span
+                            class="item-price">7.5 / 80</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Jägermeister Manifest</span><span
+                            class="item-price">8 / 90</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Rodnik's Absinthe Black</span><span
+                            class="item-price">6.5 / 70</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Fernet-Branca</span><span class="item-price">7 /
+                            70</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Per Se</span><span class="item-price">7.5 /
+                            75</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Brandy — Cognacs</h3>
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Martell VS</span><span class="item-price">11 /
+                            140</span></div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-header"><span class="item-name">Martell VSOP</span><span class="item-price">14 /
+                            190</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="wine">
+        <div class="section-header fade-in">
+            <p class="section-label">Curated</p>
+            <h2 class="section-title">Wine</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Wine by the Glass</h3>
+            <div class="subcategory">
+                <h4 class="subcategory-title">White</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Crios Torrontés</span><span
+                                class="item-price">11 / 13</span></div>
+                        <p class="item-origin">Mendoza, Argentina — 125ml / 150ml</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Bortolomiol Canto Antico</span><span
+                                class="item-price">9 / 11</span></div>
+                        <p class="item-origin">Italy — 125ml / 150ml</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Saint George Muscat</span><span
+                                class="item-price">6 / 7</span></div>
+                        <p class="item-origin">Jordan — 125ml / 150ml</p>
+                    </div>
+                </div>
+            </div>
+            <div class="subcategory">
+                <h4 class="subcategory-title">Rosé</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Torresella Pinot Grigio Rosé</span><span
+                                class="item-price">7 / 9</span></div>
+                        <p class="item-origin">Veneto, Italy — 125ml / 150ml</p>
+                    </div>
+                </div>
+            </div>
+            <div class="subcategory">
+                <h4 class="subcategory-title">Red</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Crios Malbec</span><span class="item-price">11
+                                / 13</span></div>
+                        <p class="item-origin">Mendoza, Argentina — 125ml / 150ml</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Bortolomiol Mormoro Cabernet</span><span
+                                class="item-price">9 / 11</span></div>
+                        <p class="item-origin">Italy — 125ml / 150ml</p>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Saint George Shiraz</span><span
+                                class="item-price">6 / 7</span></div>
+                        <p class="item-origin">Jordan — 125ml / 150ml</p>
+                    </div>
+                </div>
+            </div>
+            <div class="subcategory">
+                <h4 class="subcategory-title">Prosecco</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Bernardi Prosecco</span><span
+                                class="item-price">8 / 10</span></div>
+                        <p class="item-origin">Italy — 125ml / 150ml</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <h3 class="category-title">Wine by the Bottle</h3>
+            <div class="wine-sections">
+                <div>
+                    <div class="subcategory">
+                        <h4 class="subcategory-title">White</h4>
+                        <div class="beverage-list">
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Saint George Chardonnay</div>
+                                    <div class="wine-origin">Mafraq, Jordan</div>
+                                </div><span class="wine-price">25</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Torresella Pinot Grigio</div>
+                                    <div class="wine-origin">Veneto, Italy</div>
+                                </div><span class="wine-price">40</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Santa Margherita Pinot Grigio</div>
+                                    <div class="wine-origin">Veneto, Italy</div>
+                                </div><span class="wine-price">50</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Hacienda Sauvignon Blanc</div>
+                                    <div class="wine-origin">Spain</div>
+                                </div><span class="wine-price">58</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Bodega Garzón Pinot Grigio</div>
+                                    <div class="wine-origin">Uruguay</div>
+                                </div><span class="wine-price">65</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Cantine Rallo Catarratto</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">45</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Moulin de Gassac Chardonnay</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">55</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Judith Beck Chardonnay</div>
+                                    <div class="wine-origin">Austria</div>
+                                </div><span class="wine-price">65</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">San Lorenzo di Gino Verdicchio</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">65</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Moulin de Gassac White Blend</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">43</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Attention Chenin Blanc</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">75</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Luneau-Papin Muscadet Melon de Bourgogne</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">85</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Antonio Camillo Vermentino</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">70</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Fattoria San Lorenzo, Di Gino Bianco</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">50</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Gérard Tremblay Chablis Chardonnay</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">85</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Domaine Laporte</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">90</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Bortolomiol Canto Antico</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">43</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Aroa Lala Garnacha Blanca</div>
+                                    <div class="wine-origin">Spain</div>
+                                </div><span class="wine-price">65</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Long Mountain Chardonnay</div>
+                                    <div class="wine-origin">South Africa</div>
+                                </div><span class="wine-price">42</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Oyster Bay Sauvignon Blanc</div>
+                                    <div class="wine-origin">Marlborough, New Zealand</div>
+                                </div><span class="wine-price">57</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Crios Torrontés</div>
+                                    <div class="wine-origin">Mendoza, Argentina</div>
+                                </div><span class="wine-price">49</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="subcategory">
+                        <h4 class="subcategory-title">Rosé & Orange</h4>
+                        <div class="beverage-list">
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Torresella Pinot Grigio Rosé</div>
+                                    <div class="wine-origin">Veneto, Italy</div>
+                                </div><span class="wine-price">40</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Bodega Garzon Reserva Pinot Noir</div>
+                                    <div class="wine-origin">Uruguay</div>
+                                </div><span class="wine-price">57</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Valentina Passalacqua Calcarios Orange</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">55</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Chateau Mascaronne</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">55</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Chateau Valentines</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">55</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Chateau Mascaronne Magnum 1.5L</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">90</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Chateau Valentines Magnum 1.5L</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">90</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subcategory">
+                        <h4 class="subcategory-title">Red</h4>
+                        <div class="beverage-list">
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Saint George Shiraz</div>
+                                    <div class="wine-origin">Jordan</div>
+                                </div><span class="wine-price">25</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Saint George Cabernet Sauvignon</div>
+                                    <div class="wine-origin">Jordan</div>
+                                </div><span class="wine-price">25</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Torresella Merlot</div>
+                                    <div class="wine-origin">Veneto, Italy</div>
+                                </div><span class="wine-price">40</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Santa Margherita Chianti Classico Sangiovese</div>
+                                    <div class="wine-origin">Tuscany, Italy</div>
+                                </div><span class="wine-price">50</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Le Clos du Gravillas Muscat</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">82</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Domaine de Baal Syrah Merlot</div>
+                                    <div class="wine-origin">Lebanon</div>
+                                </div><span class="wine-price">130</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Moulin de Gassac Red Blend</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">45</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Estézargues Les Oliviers Côtes du Rhône Blend</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">60</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Finca Martelo</div>
+                                    <div class="wine-origin">Spain</div>
+                                </div><span class="wine-price">125</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Maison Passot Fleurie Vieilles Vignes</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">68</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Nicolas Réau Anjou Clos des Treilles</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">85</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Château du Cèdre Terre Malbec</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">60</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Mas Daumas Gassac</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">150</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Vinos Inacayal "La Cueva" Carignan</div>
+                                    <div class="wine-origin">Chile</div>
+                                </div><span class="wine-price">45</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Sabático Cariñena-Garnacha</div>
+                                    <div class="wine-origin">Chile</div>
+                                </div><span class="wine-price">68</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Pheasant's Tears Saperavi</div>
+                                    <div class="wine-origin">Georgia</div>
+                                </div><span class="wine-price">62</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Natalino del Prete "Natali"</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">75</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Ottavio Rube Barbera Merlot</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">49</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Bava Langhe Nebbiolo</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">73</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Rodano Chianti Classico Sangiovese</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">73</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">San Lorenzo Montepulciano Sangiovese</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">65</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">La Stoppa Macchiona Barbera Bonarda</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">115</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Bortolomiol Mormoro Cabernet</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">43</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Hacienda Grimón Tempranillo</div>
+                                    <div class="wine-origin">Spain</div>
+                                </div><span class="wine-price">75</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">La Rioja Alta Viña Ardanza Tempranillo</div>
+                                    <div class="wine-origin">Spain</div>
+                                </div><span class="wine-price">120</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Bodega Garzón Merlot</div>
+                                    <div class="wine-origin">Uruguay</div>
+                                </div><span class="wine-price">80</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Judith Beck Ink</div>
+                                    <div class="wine-origin">Austria</div>
+                                </div><span class="wine-price">60</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Long Mountain Cabernet Sauvignon</div>
+                                    <div class="wine-origin">South Africa</div>
+                                </div><span class="wine-price">42</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Oyster Bay Pinot Noir</div>
+                                    <div class="wine-origin">New Zealand</div>
+                                </div><span class="wine-price">65</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Crios Malbec</div>
+                                    <div class="wine-origin">Mendoza, Argentina</div>
+                                </div><span class="wine-price">49</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="subcategory">
+                        <h4 class="subcategory-title">Prosecco & Champagne</h4>
+                        <div class="beverage-list">
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Botolomiol Prior</div>
+                                    <div class="wine-origin">Italy</div>
+                                </div><span class="wine-price">43</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Nicolas Feuillatte Pinot Noir Pinot Meunier</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">125</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Moët & Chandon Imperial Brut</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">125</span>
+                            </div>
+                            <div class="beverage-item">
+                                <div>
+                                    <div class="wine-name">Dom Pérignon</div>
+                                    <div class="wine-origin">France</div>
+                                </div><span class="wine-price">330</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beverages">
+        <div class="section-header fade-in">
+            <p class="section-label">Refreshments</p>
+            <h2 class="section-title">Beverages</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-category fade-in">
+            <div class="subcategory">
+                <h4 class="subcategory-title">Soft Drinks</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Energy Drinks</span><span
+                                class="item-price">3.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">G Drinks</span><span
+                                class="item-price">2.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Fresh Juices</span><span
+                                class="item-price">4</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h4 class="subcategory-title">Sparkling Water</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Perrier 200ml</span><span
+                                class="item-price">2.9</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">S.Pellegrino 200ml</span><span
+                                class="item-price">2.9</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">S.Pellegrino 700ml</span><span
+                                class="item-price">4.2</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h4 class="subcategory-title">Still Water</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Small</span><span class="item-price">1.6</span>
+                        </div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Large</span><span class="item-price">2.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h4 class="subcategory-title">Coffee & Tea</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Espresso</span><span
+                                class="item-price">3</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Double Espresso</span><span
+                                class="item-price">4</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Americano</span><span
+                                class="item-price">3</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Cappuccino</span><span
+                                class="item-price">3.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Café Latte</span><span
+                                class="item-price">3.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Iced Café Latte</span><span
+                                class="item-price">4</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">French Press Coffee</span><span
+                                class="item-price">3.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Single Turkish Coffee</span><span
+                                class="item-price">3.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Double Turkish Coffee</span><span
+                                class="item-price">4</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Tea Selections</span><span
+                                class="item-price">3.5</span></div>
+                    </div>
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Passion Fruit Iced Tea</span><span
+                                class="item-price">4</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subcategory">
+                <h4 class="subcategory-title">Shisha</h4>
+                <div class="menu-grid">
+                    <div class="menu-item">
+                        <div class="item-header"><span class="item-name">Shisha</span><span class="item-price">20</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">THE UPPER DECK</div>
+        <p class="footer-text">Elevated Spirits & Timeless Elegance</p>
+        <p class="footer-note">ALL PRICES ARE SUBJECT TO PREVAILING TAXES</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+
+</html>
